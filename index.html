@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WombCare — Multimodal AI for Fetal Ultrasound Intelligence</title>
+  <meta name="description"
+    content="WombCare is an AI-powered clinical decision-support system for fetal ultrasound screening and pregnancy support, built on multimodal AI." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+
+  <!-- SKELETON LOADER -->
+  <div class="skeleton-overlay" role="status" aria-label="Loading WombCare">
+    <div class="skeleton-logo">🌸</div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="WombCare home">
+        <img src="logo.png" alt="WombCare Logo" class="nav-logo-img"></a>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="analyzer.html" style="color:var(--rose); font-weight:600;">🌸 Live Analyzer</a></li>
+        <li><a href="technology.html">Technology</a></li>
+        <li><a href="clinical-guidelines.html">Guidelines</a></li>
+        <li><a href="rag-knowledge.html">Knowledge Base</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE DRAWER -->
+  <nav class="nav-drawer" aria-label="Mobile navigation">
+    <a href="index.html">🏠 Home</a>
+    <a href="analyzer.html">🌸 Live Analyzer</a>
+    <a href="technology.html">⚙️ Technology</a>
+    <a href="clinical-guidelines.html">🏥 Guidelines</a>
+    <a href="rag-knowledge.html">📚 Knowledge Base</a>
+    <a href="about.html">👤 About</a>
+  </nav>
+
+  <!-- ══════════════════════════════════════════════════════════
+     HERO
+     ══════════════════════════════════════════════════════════ -->
+  <section class="hero" aria-label="Hero">
+    <div class="container hero-inner">
+
+      <!-- Text -->
+      <div class="hero-text">
+        <div class="hero-eyebrow">
+          <i class="fas fa-circle-dot" aria-hidden="true"></i>
+          Clinical AI · ISUOG Compliant · Evidence-Grounded
+        </div>
+
+        <h1>
+          <span class="gradient-text" aria-hidden="true">Multimodal AI</span><br />
+          for
+          <span class="hero-typewriter gradient-text"
+            data-phrases='["Fetal Ultrasound Intelligence","Pregnancy Decision Support","Multimodal Ultrasound AI"]'
+            aria-live="polite" aria-label="Fetal Ultrasound Intelligence"></span>
+        </h1>
+
+        <p class="hero-desc">
+          WombCare combines multimodal AI, a 1,520-record clinical RAG knowledge base, and ISUOG-aligned
+          system prompts to deliver instant, evidence-grounded fetal ultrasound analysis.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="analyzer.html" class="btn btn-primary">🌸 Launch Live Analyzer ↓</a>
+          <a href="technology.html" class="btn btn-outline">⚙️ Technology Stack</a>
+        </div>
+      </div>
+
+      <!-- Visual -->
+      <div class="hero-visual" aria-hidden="true">
+        <div class="scan-mock">
+          <div class="scan-header">
+            <span class="logo-sm"><img src="logo.png" class="nav-logo-img" style="height:20px;width:auto;vertical-align:middle;"></span>
+            <span class="scan-status">Analysing</span>
+          </div>
+          <div class="scan-canvas">
+            <div class="scan-fetus">🤰</div>
+          </div>
+          <div class="scan-metrics">
+            <div class="metric">
+              <div class="metric-val">24.3 mm</div>
+              <div class="metric-key">CRL</div>
+            </div>
+            <div class="metric">
+              <div class="metric-val">NT 1.8</div>
+              <div class="metric-key">Normal</div>
+            </div>
+            <div class="metric">
+              <div class="metric-val">GRAVID</div>
+              <div class="metric-key">Triage</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+     LIVE ANALYZER CTA
+     ══════════════════════════════════════════════════════════ -->
+  <section class="section" id="analyzer" aria-label="Live Analyzer call to action"
+    style="background: linear-gradient(135deg, var(--blush) 0%, #f0e8ff 100%);">
+    <div class="container" style="text-align:center;">
+      <span class="section-label">Interactive AI Diagnostics</span>
+      <h2 class="section-title fade-up">Live Clinical Scan Analyzer</h2>
+      <p class="section-sub fade-up delay-1">
+        Upload a fetal ultrasound scan or cine-loop video and receive an evidence-grounded clinical report
+        in seconds — powered by multimodal AI and 1,520 curated clinical records.
+      </p>
+      <div class="fade-up delay-2" style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-top:2rem;">
+        <a href="analyzer.html" class="btn btn-primary" style="font-size:1.05rem; padding:14px 32px;">
+          🌸 Open Live Analyzer
+        </a>
+        <a href="technology.html" class="btn btn-outline" style="font-size:1.05rem; padding:14px 28px;">
+          ⚙️ How It Works
+        </a>
+      </div>
+      <div style="display:flex; justify-content:center; gap:2.5rem; margin-top:2.5rem; flex-wrap:wrap;">
+        <div style="text-align:center;">
+          <div style="font-size:1.8rem; font-weight:700; color:var(--rose);">1,520</div>
+          <div style="font-size:0.82rem; color:var(--ink-soft);">Clinical Records</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:1.8rem; font-weight:700; color:var(--rose);">3</div>
+          <div style="font-size:0.82rem; color:var(--ink-soft);">RAG Backends</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:1.8rem; font-weight:700; color:var(--rose);">ISUOG</div>
+          <div style="font-size:0.82rem; color:var(--ink-soft);">Compliant</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+     FEATURES
+     ══════════════════════════════════════════════════════════ -->
+  <section class="section features" id="features" aria-labelledby="features-heading">
+    <div class="container">
+      <span class="section-label">Core Capabilities</span>
+      <h2 class="section-title fade-up" id="features-heading">
+        Everything your clinical workflow needs
+      </h2>
+      <p class="section-sub fade-up delay-1">
+        Six specialised AI modules built on ISUOG protocols and evidence-grounded retrieval.
+      </p>
+
+      <div class="features-grid" role="list">
+
+        <article class="feature-card fade-up" role="listitem">
+          <span class="feature-icon" aria-hidden="true">🤰</span>
+          <h3>Pregnancy Triage</h3>
+          <p>Instant three-class classification — Gravid, Non-Gravid, or Pregnancy of Unknown Location (PUL) — from a
+            single scan upload.</p>
+        </article>
+
+        <article class="feature-card fade-up delay-1" role="listitem">
+          <span class="feature-icon" aria-hidden="true">🫀</span>
+          <h3>5-Plane Cardiac Screening</h3>
+          <p>Full ISUOG fetal cardiac protocol: 4-chamber, LVOT, RVOT, 3-vessel, and 3VT planes audited for image
+            quality and anatomy.</p>
+        </article>
+
+        <article class="feature-card fade-up delay-2" role="listitem">
+          <span class="feature-icon" aria-hidden="true">🧠</span>
+          <h3>Neurosonogram Verification</h3>
+          <p>Three-axial brain plane evaluation — transthalamic, transcerebellar, transventricular — with automatic
+            landmark detection.</p>
+        </article>
+
+        <article class="feature-card fade-up delay-3" role="listitem">
+          <span class="feature-icon" aria-hidden="true">📋</span>
+          <h3>Biometric Reports</h3>
+          <p>CRL, BPD, HC, AC, and FL measurements cross-referenced against INTERGROWTH-21 and WHO growth charts with
+            percentile output.</p>
+        </article>
+
+        <article class="feature-card fade-up delay-4" role="listitem">
+          <span class="feature-icon" aria-hidden="true">🩺</span>
+          <h3>Structured Clinical Assessment</h3>
+          <p>Instant standardized reports with diagnostic triage, anatomical checklist, biometrics table, and ISUOG guideline citations.</p>
+        </article>
+
+        <article class="feature-card fade-up delay-5" role="listitem">
+          <span class="feature-icon" aria-hidden="true">📚</span>
+          <h3>Evidence-Grounded RAG</h3>
+          <p>Every AI statement is supported by a citation drawn from 1,520 curated clinical records indexed across
+            three retrieval backends.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+     STATS
+     ══════════════════════════════════════════════════════════ -->
+  <section class="stats" aria-label="Statistics">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item fade-up">
+          <span class="stat-num" data-target="1520" aria-label="1,520 Clinical Records">0</span>
+          <span class="stat-label">Clinical Records</span>
+        </div>
+        <div class="stat-item fade-up delay-1">
+          <span class="stat-num" data-target="1445" aria-label="1,445 Evidence Excerpts">0</span>
+          <span class="stat-label">Evidence Excerpts</span>
+        </div>
+        <div class="stat-item fade-up delay-2">
+          <span class="stat-num" data-target="68" aria-label="68 Medical Papers">0</span>
+          <span class="stat-label">Medical Papers</span>
+        </div>
+        <div class="stat-item fade-up delay-3">
+          <span class="stat-num" data-target="3" aria-label="3 RAG Backends">0</span>
+          <span class="stat-label">RAG Backends</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+     HOW IT WORKS
+     ══════════════════════════════════════════════════════════ -->
+  <section class="section how" id="how" aria-labelledby="how-heading">
+    <div class="container">
+      <span class="section-label">Workflow</span>
+      <h2 class="section-title fade-up" id="how-heading">How WombCare works</h2>
+      <p class="section-sub fade-up delay-1">
+        From image upload to structured clinical report in seconds.
+      </p>
+
+      <div class="how-steps" role="list">
+
+        <div class="how-step fade-up" role="listitem">
+          <div class="how-step-icon" aria-hidden="true">📤</div>
+          <h4>Upload Scan</h4>
+          <p>Submit fetal ultrasound images or cine-loops through the Live Analyzer web UI or REST API endpoint.</p>
+        </div>
+
+        <div class="how-arrow" aria-hidden="true">
+          <div class="how-arrow-line"></div>
+          <span class="how-arrow-head">›</span>
+        </div>
+
+        <div class="how-step fade-up delay-2" role="listitem">
+          <div class="how-step-icon" aria-hidden="true">🔍</div>
+          <h4>AI Analyses &amp; Retrieves</h4>
+          <p>Multimodal AI reads the scan while three RAG backends fetch the most relevant clinical guidelines.</p>
+        </div>
+
+        <div class="how-arrow" aria-hidden="true">
+          <div class="how-arrow-line"></div>
+          <span class="how-arrow-head">›</span>
+        </div>
+
+        <div class="how-step fade-up delay-4" role="listitem">
+          <div class="how-step-icon" aria-hidden="true">📄</div>
+          <h4>Get Detailed Report</h4>
+          <p>Receive a structured 8-part clinical report with triage classification, biometrics, and cited evidence.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+     CTA BANNER
+     ══════════════════════════════════════════════════════════ -->
+  <section class="cta-banner" aria-labelledby="cta-heading">
+    <div class="container">
+      <h2 id="cta-heading" class="fade-up">Ready to experience WombCare?</h2>
+      <p class="fade-up delay-1">
+        Explore the full technology stack, clinical guidelines, and knowledge base that power our AI.
+      </p>
+      <div class="fade-up delay-2" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a href="technology.html" class="btn btn-white">⚙️ Explore Technology</a>
+        <a href="about.html" class="btn btn-outline" style="border-color:#fff;color:#fff;">📖 About the Project</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+     FOOTER
+     ══════════════════════════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo"><img src="logo.png" alt="WombCare Logo" class="nav-logo-img"></div>
+          <p>Multimodal AI for Fetal Ultrasound Intelligence &amp; Pregnancy Support</p>
+        </div>
+        <div class="footer-col">
+          <h5>Pages</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="analyzer.html">Live Analyzer</a></li>
+            <li><a href="technology.html">Technology</a></li>
+            <li><a href="clinical-guidelines.html">Guidelines</a></li>
+            <li><a href="rag-knowledge.html">Knowledge Base</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

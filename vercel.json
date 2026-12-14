@@ -1,0 +1,32 @@
+{
+  "rewrites": [
+    {
+      "source": "/health",
+      "destination": "https://wombcare-ai-backend-76858014616.asia-south1.run.app/health"
+    },
+    {
+      "source": "/analyze",
+      "destination": "https://wombcare-ai-backend-76858014616.asia-south1.run.app/analyze"
+    },
+    {
+      "source": "/reset",
+      "destination": "https://wombcare-ai-backend-76858014616.asia-south1.run.app/reset"
+    },
+    {
+      "source": "/chat",
+      "destination": "https://wombcare-ai-backend-76858014616.asia-south1.run.app/chat"
+    },
+    {
+      "source": "/session/:path*",
+      "destination": "https://wombcare-ai-backend-76858014616.asia-south1.run.app/session/:path*"
+    },
+    {
+      "source": "/docs",
+      "destination": "https://wombcare-ai-backend-76858014616.asia-south1.run.app/docs"
+    },
+    {
+      "source": "/openapi.json",
+      "destination": "https://wombcare-ai-backend-76858014616.asia-south1.run.app/openapi.json"
+    }
+  ]
+}

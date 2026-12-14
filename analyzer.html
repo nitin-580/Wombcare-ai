@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Analyzer — WombCare</title>
+  <meta name="description"
+    content="WombCare Live Clinical Scan Analyzer — upload a fetal ultrasound scan to generate an evidence-grounded AI report instantly." />
+  <link rel="stylesheet" href="style.css?v=20261209d" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+
+  <!-- SKELETON LOADER -->
+  <div class="skeleton-overlay" role="status" aria-label="Loading WombCare">
+    <div class="skeleton-logo">🌸</div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="WombCare home">
+        <img src="logo.png" alt="WombCare Logo" class="nav-logo-img"></a>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="analyzer.html" style="color:var(--rose); font-weight:600;">🌸 Live Analyzer</a></li>
+        <li><a href="technology.html">Technology</a></li>
+        <li><a href="clinical-guidelines.html">Guidelines</a></li>
+        <li><a href="rag-knowledge.html">Knowledge Base</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE DRAWER -->
+  <nav class="nav-drawer" aria-label="Mobile navigation">
+    <a href="index.html">🏠 Home</a>
+    <a href="analyzer.html">🌸 Live Analyzer</a>
+    <a href="technology.html">⚙️ Technology</a>
+    <a href="clinical-guidelines.html">🏥 Guidelines</a>
+    <a href="rag-knowledge.html">📚 Knowledge Base</a>
+    <a href="about.html">👤 About</a>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════
+       PAGE HERO
+       ═══════════════════════════════════════════════════════ -->
+  <section class="page-hero" aria-label="Analyzer page hero">
+    <div class="container">
+      <span class="section-label">Interactive AI Diagnostics</span>
+      <h1 class="page-hero-title">Live Clinical Scan Analyzer</h1>
+      <p class="page-hero-sub">
+        Upload one or more fetal cardiac ultrasound scans or cine-loop sweeps and receive a 3-stage
+        ISUOG-grounded clinical screening report — powered by Agent 1 plane/question auditing and Agent 2 synthesis.
+      </p>
+
+      <!-- Backend Status -->
+      <div id="backend-status-pill" class="status-pill status-checking" style="display:inline-flex; margin-top:1rem;">
+        <span class="status-dot"></span> <span id="backend-status-text">Checking AI Backend...</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       ANALYZER GRID
+       ═══════════════════════════════════════════════════════ -->
+  <section class="section analyzer-section" id="analyzer" aria-labelledby="analyzer-heading">
+    <div class="container">
+
+      <div class="analyzer-grid">
+
+        <!-- ── LEFT: Upload & Controls ── -->
+        <div class="analyzer-card upload-card">
+          <h3 style="font-size:1.15rem; margin-bottom:0.75rem; display:flex; align-items:center; gap:8px;">
+            <span>📁</span> Upload Scans for One Patient / Fetus
+          </h3>
+
+          <div class="drop-zone" id="drop-zone">
+            <input type="file" id="file-input" accept="image/*,video/*" multiple style="display:none;" />
+            <input type="file" id="folder-input" webkitdirectory directory multiple style="display:none;" />
+            <div id="drop-prompt">
+              <div style="font-size:2.4rem; margin-bottom:8px;">🩺</div>
+              <p style="font-weight:600; color:var(--ink); margin-bottom:4px;">Drag &amp; Drop scans or an image folder here, or <span
+                  style="color:var(--rose); text-decoration:underline;">Browse</span></p>
+              <p style="font-size:0.82rem; color:var(--ink-soft); margin-bottom:10px;">Select multiple views or an entire
+                folder of patient images (.png, .jpg, .bmp, .tiff, .webp) to analyze all together</p>
+              <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+                <button type="button" id="browse-folder-btn" class="btn btn-primary"
+                  style="padding:6px 14px; font-size:0.82rem;">📁 Select Image Folder</button>
+                <button type="button" id="browse-multi-btn" class="btn btn-outline"
+                  style="padding:6px 14px; font-size:0.82rem;">📂 Select Multiple Files</button>
+              </div>
+            </div>
+            <div id="preview-wrap" style="display:none; text-align:center;">
+              <img id="preview-img"
+                style="max-height:180px; max-width:100%; border-radius:10px; margin-bottom:8px; display:none; object-fit:contain;" />
+              <video id="preview-vid" controls
+                style="max-height:180px; max-width:100%; border-radius:10px; margin-bottom:8px; display:none;"></video>
+              <div id="file-meta" style="font-size:0.82rem; color:var(--ink-soft); font-weight:500;"></div>
+              <div id="file-queue" class="file-queue"></div>
+              <div style="display:flex; justify-content:center; gap:8px; margin-top:10px; flex-wrap:wrap;">
+                <button type="button" id="add-folder-btn" class="btn btn-outline"
+                  style="padding:5px 12px; font-size:0.8rem;">📁 Select Folder</button>
+                <button type="button" id="change-file-btn" class="btn btn-outline"
+                  style="padding:5px 12px; font-size:0.8rem;">+ Add Files</button>
+                <button type="button" id="clear-files-btn" class="btn btn-outline"
+                  style="padding:5px 12px; font-size:0.8rem;">🗑 Clear All</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="analyzer-field-group">
+            <label for="ga-input" class="analyzer-field-label">Gestational Age (Optional)</label>
+            <input type="text" id="ga-input" class="analyzer-text-input" placeholder="e.g., 21w 3d" />
+          </div>
+
+          <div class="analyzer-field-group">
+            <label class="analyzer-field-label">Plane Hint (Optional — leave unselected for Auto-detect)</label>
+            <div id="view-hint-chips" style="display:flex; flex-wrap:wrap; gap:6px;">
+              <button type="button" class="status-chip chip-unassessed view-hint-btn" data-view="SITUS" style="cursor:pointer; border:1px solid #d1d5db;">SITUS</button>
+              <button type="button" class="status-chip chip-unassessed view-hint-btn" data-view="4CV" style="cursor:pointer; border:1px solid #d1d5db;">4CV</button>
+              <button type="button" class="status-chip chip-unassessed view-hint-btn" data-view="LVOT" style="cursor:pointer; border:1px solid #d1d5db;">LVOT</button>
+              <button type="button" class="status-chip chip-unassessed view-hint-btn" data-view="RVOT" style="cursor:pointer; border:1px solid #d1d5db;">RVOT</button>
+              <button type="button" class="status-chip chip-unassessed view-hint-btn" data-view="3VV" style="cursor:pointer; border:1px solid #d1d5db;">3VV</button>
+              <button type="button" class="status-chip chip-unassessed view-hint-btn" data-view="3VTV" style="cursor:pointer; border:1px solid #d1d5db;">3VTV</button>
+            </div>
+          </div>
+
+          <div class="analyzer-field-group">
+            <label for="query-input" class="analyzer-field-label">Clinical Context / Query (Optional)</label>
+            <input type="text" id="query-input" class="analyzer-text-input"
+              placeholder="Routine second-trimester fetal cardiac screening" />
+          </div>
+
+          <div style="margin-top:1.25rem; display:flex; gap:10px;">
+            <button id="analyze-btn" class="btn btn-primary" style="flex:1; justify-content:center;">
+              <span>🌸 Upload &amp; Generate Report</span>
+            </button>
+            <button id="reset-btn" class="btn btn-outline" style="padding:10px 16px;">
+              <span>↩ Reset</span>
+            </button>
+          </div>
+
+          <div id="analysis-progress"
+            style="display:none; margin-top:1rem; padding:12px 14px; background:var(--blush); border:1px solid var(--border); border-radius:12px;">
+            <div
+              style="display:flex; align-items:center; gap:10px; font-size:0.85rem; color:var(--rose-deep); font-weight:600;">
+              <span class="spinner-ring"></span>
+              <span id="progress-text">Request 1: Identifying fetal cardiac views...</span>
+            </div>
+          </div>
+
+          <div id="analysis-error"
+            style="display:none; margin-top:1rem; padding:12px 14px; background:#fef2f2; border:1px solid #fecaca; border-left:4px solid #dc2626; border-radius:10px; color:#991b1b; font-size:0.84rem;">
+          </div>
+
+          <!-- Info panel -->
+          <div style="margin-top:1.5rem; padding:14px 16px; background:var(--blush); border-radius:12px; border:1px solid var(--border);">
+            <h4 style="font-size:0.9rem; font-weight:600; color:var(--rose-deep); margin-bottom:8px;">⚡ 3-Stage Fetal Cardiac Pipeline</h4>
+            <ol style="font-size:0.82rem; color:var(--ink-soft); padding-left:1.1rem; line-height:1.8; margin:0;">
+              <li><strong>Request 1 (Agent 1):</strong> Maps stills &amp; clips to SITUS, 4CV, LVOT, RVOT, 3VV, 3VTV</li>
+              <li><strong>Request 2 (Agent 1):</strong> Evaluates up to 68 ISUOG criteria, alert rules &amp; RAG evidence</li>
+              <li><strong>Request 3 (Agent 2):</strong> Drafts the standardized clinical screening report</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- ── RIGHT: Report Panel ── -->
+        <div class="analyzer-card report-card" id="report-card">
+          <div id="report-empty" style="text-align:center; padding:3rem 1.5rem; color:var(--ink-soft);">
+            <div style="font-size:3rem; margin-bottom:1rem; opacity:0.8;">📋</div>
+            <h4 style="font-size:1.15rem; color:var(--ink); margin-bottom:6px;">No Assessment Report Generated Yet</h4>
+            <p style="font-size:0.88rem; max-width:400px; margin:0 auto;">
+              Upload an ultrasound scan on the left and click <strong>Upload &amp; Generate Report</strong> to trigger
+              the multimodal vision and RAG pipeline.
+            </p>
+          </div>
+
+          <div id="report-content" style="display:none;">
+            <!-- Triage Banner -->
+            <div id="triage-banner" class="triage-banner banner-gravid">
+              <div id="triage-title" style="font-size:1.05rem; font-weight:700; margin-bottom:2px;">✅ NO_FLAG — NO CONCERNING FINDINGS IN ASSESSED VIEWS</div>
+              <div id="triage-sub" style="font-size:0.86rem; opacity:0.9;">Assessed cardiac views showed no triggered study alert rules.</div>
+            </div>
+
+            <!-- Question Status Summary Pills -->
+            <div id="summary-pills" class="summary-pills"></div>
+
+            <!-- Report Actions -->
+            <div
+              style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:8px;">
+              <div style="font-size:0.82rem; color:var(--ink-soft);" id="report-meta">Session ID: •••</div>
+              <div style="display:flex; gap:8px;">
+                <button id="download-report-btn" class="btn btn-outline" style="padding:6px 12px; font-size:0.8rem;">
+                  📥 Download Report (.md)
+                </button>
+              </div>
+            </div>
+
+            <!-- Two Separate Output Tabs: Direct SYSTEM_PROMPT vs 68 Questions -->
+            <div class="report-tabs" role="tablist" aria-label="Pipeline Output Tabs">
+              <button type="button" class="report-tab-btn active" data-tab="tab-direct" role="tab" aria-selected="true">
+                🤖 Direct SYSTEM_PROMPT Response
+              </button>
+              <button type="button" class="report-tab-btn" data-tab="tab-68q" role="tab" aria-selected="false">
+                🔍 68 Questions Response (<span id="tab-q-count">68</span>)
+              </button>
+            </div>
+
+            <!-- TAB 1: Direct SYSTEM_PROMPT LLM Response -->
+            <div id="tab-direct" class="report-tab-pane active" role="tabpanel">
+              <div id="direct-report-body" class="report-markdown-body"></div>
+              <details class="stage-details" style="margin-top:1rem;">
+                <summary>⚙️ View Direct System Prompt (SYSTEM_PROMPT)</summary>
+                <div id="prompt3-text" class="prompt-preview-box"></div>
+              </details>
+            </div>
+
+            <!-- TAB 2: 68 Questions Assessment & Synthesized Report -->
+            <div id="tab-68q" class="report-tab-pane" role="tabpanel">
+              <div id="prompt2-output"></div>
+              <details class="stage-details" style="margin-top:1rem;">
+                <summary>📄 68-Question Synthesized Report (Agent 2)</summary>
+                <div id="report-body" class="report-markdown-body" style="margin-top:0.75rem;"></div>
+              </details>
+              <details class="stage-details" style="margin-top:0.75rem;">
+                <summary>👁️ Stage 1 View Map (VISION_SYSTEM_PROMPT)</summary>
+                <div id="prompt1-output" style="margin-top:0.75rem;"></div>
+              </details>
+              <details class="stage-details" style="margin-top:0.75rem;">
+                <summary>📚 RAG Vector Chunks &amp; Citations (<span id="citation-count">0</span>)</summary>
+                <div style="margin-top:0.75rem;">
+                  <div id="rag-vector-section" style="margin-bottom:1rem;">
+                    <strong style="font-size:0.86rem; color:var(--ink);">🧠 FAISS Vector Store Chunks (<span id="rag-chunk-count">0</span>)</strong>
+                    <div id="rag-chunks-list" class="citations-container" style="margin-top:6px;"></div>
+                  </div>
+                  <div id="citations-section">
+                    <strong style="font-size:0.86rem; color:var(--ink);">📖 Matched Guideline &amp; Reference Citations</strong>
+                    <div id="citations-list" class="citations-container" style="margin-top:6px;"></div>
+                  </div>
+                </div>
+              </details>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       HOW IT WORKS — compact inline
+       ═══════════════════════════════════════════════════════ -->
+  <section class="section" style="padding-top:0;" aria-label="How it works">
+    <div class="container">
+      <div style="background:var(--card-bg); border:1px solid var(--border); border-radius:16px; padding:2rem 2.5rem;">
+        <span class="section-label">Workflow</span>
+        <h2 class="section-title" style="margin-bottom:0.5rem;">How WombCare Analyzes Your Scan</h2>
+        <p class="section-sub" style="margin-bottom:1.5rem;">From image upload to structured clinical report in seconds.</p>
+        <div class="how-steps" role="list">
+          <div class="how-step fade-up" role="listitem">
+            <div class="how-step-icon" aria-hidden="true">📤</div>
+            <h4>Upload Scan</h4>
+            <p>Submit a fetal ultrasound image or cine-loop video via drag-and-drop or file browser.</p>
+          </div>
+          <div class="how-arrow" aria-hidden="true">
+            <div class="how-arrow-line"></div>
+            <span class="how-arrow-head">›</span>
+          </div>
+          <div class="how-step fade-up delay-2" role="listitem">
+            <div class="how-step-icon" aria-hidden="true">🔍</div>
+            <h4>AI Analyses &amp; Retrieves</h4>
+            <p>Multimodal AI reads the scan while three RAG backends fetch the most relevant clinical guidelines.</p>
+          </div>
+          <div class="how-arrow" aria-hidden="true">
+            <div class="how-arrow-line"></div>
+            <span class="how-arrow-head">›</span>
+          </div>
+          <div class="how-step fade-up delay-4" role="listitem">
+            <div class="how-step-icon" aria-hidden="true">📄</div>
+            <h4>Get Detailed Report</h4>
+            <p>Receive a structured 8-part clinical report with triage classification, biometrics, and cited evidence.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo"><img src="logo.png" alt="WombCare Logo" class="nav-logo-img"></div>
+          <p>Multimodal AI for Fetal Ultrasound Intelligence &amp; Pregnancy Support</p>
+        </div>
+        <div class="footer-col">
+          <h5>Pages</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="analyzer.html">Live Analyzer</a></li>
+            <li><a href="technology.html">Technology</a></li>
+            <li><a href="clinical-guidelines.html">Guidelines</a></li>
+            <li><a href="rag-knowledge.html">Knowledge Base</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js?v=20261209d"></script>
+</body>
+
+</html>
