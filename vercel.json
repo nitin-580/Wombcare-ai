@@ -21,6 +21,14 @@
       "destination": "https://wombcare-ai-backend-76858014616.asia-south1.run.app/session/:path*"
     },
     {
+      "source": "/pdf-report/status",
+      "destination": "https://wombcare-ai-backend-76858014616.asia-south1.run.app/pdf-report/status"
+    },
+    {
+      "source": "/export/pdf",
+      "destination": "https://wombcare-ai-backend-76858014616.asia-south1.run.app/export/pdf"
+    },
+    {
       "source": "/docs",
       "destination": "https://wombcare-ai-backend-76858014616.asia-south1.run.app/docs"
     },

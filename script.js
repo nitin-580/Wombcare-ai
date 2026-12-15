@@ -262,6 +262,7 @@ document.querySelectorAll(
   const ragChunksList  = document.getElementById('rag-chunks-list');
   const ragChunkCount  = document.getElementById('rag-chunk-count');
   const downloadBtn    = document.getElementById('download-report-btn');
+  const downloadPdfBtn = document.getElementById('download-pdf-btn');
   const citationsSec   = document.getElementById('citations-section');
   const citationsList  = document.getElementById('citations-list');
   const citationCount  = document.getElementById('citation-count');
@@ -294,6 +295,7 @@ document.querySelectorAll(
   let activeObjectUrls = [];
   let currentSessionId = null;
   let currentReportMarkdown = '';
+  let currentAnalysisPayload = null;
 
   // Check Backend Health
   async function checkHealth() {
@@ -313,6 +315,23 @@ document.querySelectorAll(
     statusText.textContent = 'AI Backend Offline';
   }
   checkHealth();
+
+  // Reveal local PDF export button only when backend feature flag is enabled
+  async function checkPdfExportEnabled() {
+    if (!downloadPdfBtn) return;
+    try {
+      const res = await fetch('/pdf-report/status');
+      if (res.ok) {
+        const cfg = await res.json();
+        if (cfg && cfg.enabled === true) {
+          downloadPdfBtn.style.display = 'inline-flex';
+        }
+      }
+    } catch (e) {
+      // Keep hidden if endpoint unavailable
+    }
+  }
+  checkPdfExportEnabled();
 
   // File selection & drop handlers
   dropZone.addEventListener('click', (e) => {
@@ -553,6 +572,7 @@ document.querySelectorAll(
     currentSessionId = null;
     currentDirectMarkdown = '';
     currentReportMarkdown = '';
+    currentAnalysisPayload = null;
     isSubmitting = false;
     analyzeBtn.disabled = false;
     progressBar.style.display = 'none';
@@ -681,6 +701,7 @@ document.querySelectorAll(
 
       const data = await res.json();
       currentSessionId = data.session_id;
+      currentAnalysisPayload = data;
       currentDirectMarkdown = data.direct_report || data.answer || '';
       currentReportMarkdown = data.answer || '';
 
@@ -893,6 +914,44 @@ document.querySelectorAll(
     a.click();
     URL.revokeObjectURL(url);
   });
+
+  // Download Decoupled PDF Report (gated behind ENABLE_PDF_REPORT=true)
+  if (downloadPdfBtn) {
+    downloadPdfBtn.addEventListener('click', async () => {
+      if (!currentAnalysisPayload) return;
+      clearError();
+      const originalLabel = downloadPdfBtn.textContent;
+      downloadPdfBtn.disabled = true;
+      downloadPdfBtn.textContent = '⏳ Generating PDF...';
+      try {
+        const res = await fetch('/export/pdf', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            session_id: currentSessionId || '',
+            analysis: currentAnalysisPayload
+          })
+        });
+        if (!res.ok) {
+          const err = await res.text();
+          showError(`PDF export error (${res.status}): ${err}`);
+          return;
+        }
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `wombcare_fetal_heart_${currentSessionId ? currentSessionId.slice(0, 8) : 'report'}.pdf`;
+        a.click();
+        URL.revokeObjectURL(url);
+      } catch (err) {
+        showError('PDF download failed: ' + err.message);
+      } finally {
+        downloadPdfBtn.disabled = false;
+        downloadPdfBtn.textContent = originalLabel;
+      }
+    });
+  }
 
   
 
